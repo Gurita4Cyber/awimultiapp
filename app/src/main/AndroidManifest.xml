@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="id.mangawi.awimultiapp"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
+
+    <!-- Agar daftar aplikasi terpasang (launcher) terlihat di Android 11+ -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".AwiMultiApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:theme="@style/AppTheme"
+        android:usesCleartextTraffic="false">
+
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".AddCloneActivity" android:exported="false"
+            android:parentActivityName=".MainActivity" />
+
+        <activity android:name=".WebCloneActivity" android:exported="false"
+            android:parentActivityName=".MainActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+
+        <!-- Slot proses terisolasi: tiap clone duplikat berjalan di proses
+             sendiri (:clone2..:clone9) dengan folder data WebView sendiri,
+             jadi bisa login akun berbeda dalam satu aplikasi. -->
+        <activity android:name=".WebCloneActivity2" android:exported="false" android:process=":clone2" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".WebCloneActivity3" android:exported="false" android:process=":clone3" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".WebCloneActivity4" android:exported="false" android:process=":clone4" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".WebCloneActivity5" android:exported="false" android:process=":clone5" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".WebCloneActivity6" android:exported="false" android:process=":clone6" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".WebCloneActivity7" android:exported="false" android:process=":clone7" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".WebCloneActivity8" android:exported="false" android:process=":clone8" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".WebCloneActivity9" android:exported="false" android:process=":clone9" android:configChanges="orientation|screenSize|keyboardHidden" />
+    </application>
+</manifest>
